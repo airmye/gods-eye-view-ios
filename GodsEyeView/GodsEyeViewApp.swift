@@ -17,13 +17,24 @@ struct RootView: View {
     }
 
     var body: some View {
-        ZStack(alignment: .topLeading) {
+        ZStack {
             Color.black.ignoresSafeArea()
             if let url { WebView(url: url).ignoresSafeArea() }
-            Button { draft = serverURL; editing = true } label: {
-                Image(systemName: "gearshape.fill").padding(10)
+
+            // Keep the controls inside the safe area in both orientations while
+            // the web view and its black background still fill the screen.
+            VStack {
+                HStack {
+                    Button { draft = serverURL; editing = true } label: {
+                        Image(systemName: "gearshape.fill").padding(10)
+                    }
+                    .tint(.white)
+                    .opacity(0.35)
+                    .accessibilityLabel("Server URL")
+                    Spacer()
+                }
+                Spacer()
             }
-            .tint(.white).opacity(0.35)
         }
         .onAppear { if url == nil { draft = serverURL; editing = true } }
         .alert("Server URL", isPresented: $editing) {
